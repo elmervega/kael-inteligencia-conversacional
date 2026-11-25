@@ -16,6 +16,9 @@ jobs:
           host: ${{ secrets.SERVER_HOST }}
           username: ${{ secrets.SERVER_USER }}
           key: ${{ secrets.SSH_PRIVATE_KEY }}
+          # El build en el servidor (1 GB RAM) puede pasar de 10 min si coincide
+          # con otro despliegue; el valor por defecto de ssh-action es 10m.
+          command_timeout: 20m
           script: |
             set -eo pipefail
             umask 0022

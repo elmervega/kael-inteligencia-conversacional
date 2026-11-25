@@ -32,8 +32,7 @@ export async function POST(req: Request) {
       select: {
         id: true,
         email: true,
-        firstName: true,
-        lastName: true,
+        name: true,
         password: true,
       },
     });
@@ -77,10 +76,11 @@ export async function POST(req: Request) {
     }
 
     // 3. Crear JWT token (30 días)
-    const fullName = [user.firstName, user.lastName]
-      .filter(Boolean)
-      .join(' ')
-      .trim() || user.email;
+    // La tabla User solo tiene `name` (no firstName/lastName). Se derivan
+    // firstName/lastName para no cambiar la respuesta que espera la app móvil.
+    const fullName = user.name?.trim() || user.email;
+    const [firstName = "", ...resto] = (user.name?.trim() ?? "").split(/\s+/);
+    const lastName = resto.join(" ");
 
     const secret = new TextEncoder().encode(process.env.NEXTAUTH_SECRET!);
     const token = await new SignJWT({
@@ -99,8 +99,8 @@ export async function POST(req: Request) {
       user: {
         id: user.id,
         name: fullName,
-        firstName: user.firstName,
-        lastName: user.lastName,
+        firstName: firstName || null,
+        lastName: lastName || null,
         email: user.email,
       },
     }, { 
