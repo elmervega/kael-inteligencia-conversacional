@@ -29,7 +29,9 @@ fi
 # 2️⃣ SYSTEM STATUS CHECK
 echo "" | tee -a $LOG_FILE
 echo "2️⃣ System Status Check..." | tee -a $LOG_FILE
-STATUS=$(curl -s https://kael.quest/api/system/status)
+# /api/system/status requiere autenticación: exportar SYSTEM_STATUS_TOKEN
+# (mismo valor que en /var/www/kael-web/.env). Nunca hardcodear el token aquí.
+STATUS=$(curl -s -H "Authorization: Bearer ${SYSTEM_STATUS_TOKEN:-}" https://kael.quest/api/system/status)
 DB_STATUS=$(echo $STATUS | grep -o '"database"[^}]*}' | head -c 30)
 REDIS_STATUS=$(echo $STATUS | grep -o '"redis"[^}]*}' | head -c 30)
 

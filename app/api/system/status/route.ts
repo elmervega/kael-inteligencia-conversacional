@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getRedis } from "@/lib/redis";
 import { checkRateLimitRedis } from "@/lib/rateLimitRedis";
+import { requireSistemaAuth } from "@/lib/sistema-auth";
 import { exec } from "child_process";
 import { promisify } from "util";
 
@@ -11,17 +12,16 @@ const execPromise = promisify(exec);
 const STATUS_RATE_LIMIT = 240;
 const STATUS_RATE_WINDOW = 3_600_000;
 
-// 🔐 AUTHENTICATION CHECK
-function isAuthorized(authHeader: string | null): boolean {
-  if (!authHeader) return false;
-  const token = authHeader.split(" ")[1];
-  if (!token) return false;
+// 🔐 AUTHENTICATION CHECK — siempre obligatoria.
+// Este endpoint expone logs de journalctl y estado interno: nunca debe ser público.
+// Acepta: (1) cookie sistema-session del panel /sistema, o
+//         (2) header "Authorization: Bearer <SYSTEM_STATUS_TOKEN>" para scripts.
+async function isAuthorized(authHeader: string | null): Promise<boolean> {
+  if (await requireSistemaAuth()) return true;
 
-  // Verificar token - puede ser:
-  // 1. Una variable de entorno SYSTEM_STATUS_TOKEN
-  // 2. Un JWT válido (implementado en el futuro)
   const validToken = process.env.SYSTEM_STATUS_TOKEN;
-  return validToken && token === validToken;
+  if (!validToken || !authHeader?.startsWith("Bearer ")) return false;
+  return authHeader.slice("Bearer ".length) === validToken;
 }
 
 export async function GET(req: Request) {
@@ -42,11 +42,7 @@ export async function GET(req: Request) {
     );
   }
 
-  // Check authentication (optional but recommended)
-  const authHeader = req.headers.get("authorization");
-  const requiresAuth = process.env.SYSTEM_STATUS_REQUIRE_AUTH === "true";
-
-  if (requiresAuth && !isAuthorized(authHeader)) {
+  if (!(await isAuthorized(req.headers.get("authorization")))) {
     console.warn(`[Security] Unauthorized access attempt to /api/system/status from ${ip}`);
     return NextResponse.json(
       { error: "Unauthorized" },
