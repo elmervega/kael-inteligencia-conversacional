@@ -86,7 +86,8 @@ const nextConfig: NextConfig = {
 // The Sentry runtime SDK (DSN in sentry.*.config.ts) works regardless.
 async function buildConfig() {
   if (process.env.SENTRY_AUTH_TOKEN) {
-    const { withSentryConfig } = await import("@sentry/nextjs");
+    // Sentry v11: la integración de build vive en el subpath /config
+    const { withSentryConfig } = await import("@sentry/nextjs/config");
     return withSentryConfig(nextConfig, {
       org: process.env.SENTRY_ORG,
       project: process.env.SENTRY_PROJECT,
@@ -94,8 +95,8 @@ async function buildConfig() {
       widenClientFileUpload: true,
       // hideSourceMaps no existe en @sentry/nextjs v10: borrar los .map tras subirlos.
       sourcemaps: { deleteSourcemapsAfterUpload: true },
-      disableLogger: true,
-      automaticVercelMonitors: false,
+      // Sentry v11: disableLogger fue reemplazado por bundleSizeOptimizations
+      bundleSizeOptimizations: { excludeDebugStatements: true },
     });
   }
   return nextConfig;
