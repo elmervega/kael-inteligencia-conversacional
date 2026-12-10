@@ -92,7 +92,8 @@ async function buildConfig() {
       project: process.env.SENTRY_PROJECT,
       silent: true,
       widenClientFileUpload: true,
-      hideSourceMaps: true,
+      // hideSourceMaps no existe en @sentry/nextjs v10: borrar los .map tras subirlos.
+      sourcemaps: { deleteSourcemapsAfterUpload: true },
       disableLogger: true,
       automaticVercelMonitors: false,
     });

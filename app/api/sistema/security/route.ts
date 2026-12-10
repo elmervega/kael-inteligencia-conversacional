@@ -60,7 +60,7 @@ export async function GET() {
   // IPs bloqueadas por fail2ban
   try {
     const { stdout } = await execPromise('fail2ban-client status sshd 2>&1')
-    const match = stdout.match(/Banned IP list:\s*(.+)/s)
+    const match = stdout.match(/Banned IP list:\s*([\s\S]+)/)
     if (match) {
       result.bannedIPs = match[1]
         .trim()

@@ -16,7 +16,8 @@ export function getClientIp(request: NextRequest): string {
   if (forwarded) return forwarded.split(',')[0].trim()
   const realIp = request.headers.get('x-real-ip')
   if (realIp) return realIp.trim()
-  return request.ip || 'unknown'
+  // NextRequest.ip fue eliminado en Next 15: detrás de Cloudflare/nginx siempre llega un header.
+  return 'unknown'
 }
 
 export function withRateLimit(
