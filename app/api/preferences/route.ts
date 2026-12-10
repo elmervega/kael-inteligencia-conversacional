@@ -14,12 +14,7 @@ export async function GET() {
     update: {}
   })
 
-  const user = await prisma.user.findUnique({
-    where: { id: session.user.id },
-    select: { telegramChatId: true }
-  })
-
-  return NextResponse.json({ ...prefs, telegramChatId: user?.telegramChatId ?? '' })
+  return NextResponse.json(prefs)
 }
 
 export async function PUT(req: NextRequest) {
@@ -29,30 +24,24 @@ export async function PUT(req: NextRequest) {
   }
 
   const body = await req.json()
-  const { kaelName, language, tone, customInstruction, telegramChatId } = body
+  const { kaelName, language, tone, customInstruction } = body
 
-  const [prefs] = await Promise.all([
-    prisma.userPreferences.upsert({
-      where: { userId: session.user.id },
-      create: {
-        userId: session.user.id,
-        kaelName: kaelName ?? '',
-        language: language ?? 'es',
-        tone: tone ?? 'motivacional',
-        customInstruction: customInstruction ?? ''
-      },
-      update: {
-        kaelName: kaelName ?? '',
-        language: language ?? 'es',
-        tone: tone ?? 'motivacional',
-        customInstruction: customInstruction ?? ''
-      }
-    }),
-    prisma.user.update({
-      where: { id: session.user.id },
-      data: { telegramChatId: telegramChatId ?? null }
-    })
-  ])
+  const prefs = await prisma.userPreferences.upsert({
+    where: { userId: session.user.id },
+    create: {
+      userId: session.user.id,
+      kaelName: kaelName ?? '',
+      language: language ?? 'es',
+      tone: tone ?? 'motivacional',
+      customInstruction: customInstruction ?? ''
+    },
+    update: {
+      kaelName: kaelName ?? '',
+      language: language ?? 'es',
+      tone: tone ?? 'motivacional',
+      customInstruction: customInstruction ?? ''
+    }
+  })
 
-  return NextResponse.json({ ...prefs, telegramChatId: telegramChatId ?? '' })
+  return NextResponse.json(prefs)
 }

@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     template: '%s | Kael',
   },
   description: 'Una presencia que te escucha, recuerda y cuestiona. Diseñada para acompañarte, no solo responder.',
-  keywords: ['kael', 'inteligencia artificial', 'asistente IA', 'chat inteligente', 'recordatorios', 'IA conversacional', 'SaaS IA'],
+  keywords: ['kael', 'inteligencia artificial', 'asistente IA', 'chat inteligente', 'IA conversacional', 'SaaS IA'],
   authors: [{ name: 'Elmer Aron Vega' }],
   creator: 'Elmer Aron Vega',
   // metadataBase resuelve rutas relativas en OG/Twitter a URLs absolutas.

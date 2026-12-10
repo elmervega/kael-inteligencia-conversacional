@@ -73,46 +73,6 @@ export const loginSchema = z.object({
 export type LoginInput = z.infer<typeof loginSchema>
 
 /**
- * Message schema
- * Validates user messages
- */
-export const messageSchema = z.object({
-  content: z
-    .string()
-    .min(1, 'Message cannot be empty')
-    .max(5000, 'Message is too long')
-    .trim(),
-  userId: z.string().uuid('Invalid user ID'),
-  channel: z.enum(['telegram', 'whatsapp', 'web']),
-  audioFileId: z.string().optional()
-})
-
-export type MessageInput = z.infer<typeof messageSchema>
-
-/**
- * Reminder schema
- * Validates reminder creation
- */
-export const reminderSchema = z.object({
-  title: z
-    .string()
-    .min(1, 'Reminder title cannot be empty')
-    .max(500, 'Reminder title is too long')
-    .trim(),
-  scheduledAt: z
-    .string()
-    .datetime()
-    .refine(
-      (date) => new Date(date) > new Date(),
-      'Reminder must be scheduled for a future time'
-    ),
-  channel: z.enum(['telegram', 'whatsapp', 'web']),
-  userId: z.string().uuid('Invalid user ID')
-})
-
-export type ReminderInput = z.infer<typeof reminderSchema>
-
-/**
  * Utility function to validate input safely
  * Returns { success: boolean, data: T | null, error: string | null }
  */
@@ -124,7 +84,8 @@ export function validateInput<T>(
     const result = schema.safeParse(data)
 
     if (!result.success) {
-      const errorMessages = result.error.errors
+      // zod v4: `errors` pasó a llamarse `issues`
+      const errorMessages = result.error.issues
         .map((err) => `${err.path.join('.')}: ${err.message}`)
         .join('; ')
 

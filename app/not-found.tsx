@@ -75,7 +75,7 @@ export default function NotFound() {
             <div className="absolute inset-0 bg-zinc-100 translate-y-full group-hover:translate-y-0 transition-transform duration-300" />
           </button>
           <button
-            onClick={() => window.open('https://t.me/KaelConsciente_bot', '_blank')}
+            onClick={() => router.push('/dashboard/chat')}
             className="px-7 py-3 text-sm text-zinc-400 border border-zinc-800 rounded-full hover:border-zinc-600 hover:text-white transition-all duration-200"
           >
             Hablar con Kael

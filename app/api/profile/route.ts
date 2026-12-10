@@ -20,7 +20,7 @@ export async function GET() {
 
   const user = await prisma.user.findUnique({
     where: { id: session.user.id },
-    select: { id: true, name: true, email: true, plan: true, createdAt: true, telegramChatId: true }
+    select: { id: true, name: true, email: true, plan: true, createdAt: true }
   })
 
   return NextResponse.json(user)

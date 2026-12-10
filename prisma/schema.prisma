@@ -14,7 +14,6 @@ model User {
   phone          String?   @unique
   password       String?
   plan           String    @default("free")
-  telegramChatId String?
   createdAt      DateTime  @default(now())
   emailVerified  DateTime?
   blocked        Boolean   @default(false)
@@ -87,24 +86,6 @@ model EmailVerificationToken {
   createdAt DateTime @default(now())
 }
 
-model KaelMemory {
-  id         Int    @id @default(autoincrement())
-  session_id String @db.VarChar(255)
-  message    Json
-
-  @@map("kael_memory")
-}
-
-model Recordatorio {
-  id         Int       @id @default(autoincrement())
-  chat_id    String?
-  mensaje    String?
-  hora       DateTime? @db.Timestamp(6)
-  completado Boolean?  @default(false)
-
-  @@map("recordatorios")
-}
-
 // Tabla de uso de API — trackea tokens y costo por llamada a OpenAI
 model ApiUsage {
   id               Int      @id @default(autoincrement())
@@ -118,25 +99,4 @@ model ApiUsage {
   @@index([userId])
   @@index([createdAt])
   @@map("api_usage")
-}
-
-// Tablas externas de n8n — solo lectura desde kael-web, sin migrations
-model ConversationMemory {
-  id           Int       @id @default(autoincrement())
-  userId       String?   @map("user_id")
-  userMessage  String?   @map("user_message")
-  kaelResponse String?   @map("kael_response")
-  timestamp    DateTime? @default(now())
-
-  @@map("conversation_memory")
-}
-
-model BotReminder {
-  id           Int       @id @default(autoincrement())
-  chatId       String?   @map("chat_id")
-  reminderText String?   @map("reminder_text")
-  remindAt     DateTime? @map("remind_at")
-  sent         Boolean?  @default(false)
-
-  @@map("reminders")
 }

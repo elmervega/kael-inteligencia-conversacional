@@ -2,13 +2,13 @@
 
 import { useState, useEffect } from 'react'
 import { Capacitor } from '@capacitor/core'
+import { SUPPORT_MAILTO } from '@/lib/contact'
 
 interface Prefs {
   kaelName: string
   language: string
   tone: string
   customInstruction: string
-  telegramChatId: string // preserved in state but not shown in form
 }
 
 function ProBadge() {
@@ -75,15 +75,13 @@ function EcosistemaKael() {
           </div>
           <h3 className="text-sm font-semibold text-white mb-1.5">Soporte Técnico</h3>
           <p className="text-xs text-zinc-500 leading-relaxed mb-5">
-            ¿Encontraste un bug o necesitas ayuda? Habla directamente con nosotros por Telegram.
+            ¿Encontraste un bug o necesitas ayuda? Escríbenos por correo y te respondemos.
           </p>
           <a
-            href="https://t.me/KaelConsciente_bot"
-            target="_blank"
-            rel="noopener noreferrer"
+            href={SUPPORT_MAILTO}
             className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-[#0088cc] rounded-lg hover:bg-[#0099dd] transition-all duration-200"
           >
-            Abrir Telegram
+            Escribir a soporte
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="w-3 h-3">
               <path d="M7 17L17 7M17 7H7M17 7v10"/>
             </svg>
@@ -98,7 +96,7 @@ function EcosistemaKael() {
 export default function KaelConfigForm({ isPro = false }: { isPro?: boolean }) {
   const [prefs, setPrefs] = useState<Prefs>({
     kaelName: '', language: 'es', tone: 'motivacional',
-    customInstruction: '', telegramChatId: ''
+    customInstruction: ''
   })
   const [saving, setSaving] = useState(false)
   const [saved, setSaved] = useState(false)
@@ -110,8 +108,7 @@ export default function KaelConfigForm({ isPro = false }: { isPro?: boolean }) {
         kaelName: data.kaelName ?? '',
         language: data.language ?? 'es',
         tone: data.tone ?? 'motivacional',
-        customInstruction: data.customInstruction ?? '',
-        telegramChatId: data.telegramChatId ?? ''
+        customInstruction: data.customInstruction ?? ''
       }))
   }, [])
 

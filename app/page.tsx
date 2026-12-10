@@ -406,14 +406,14 @@ export default function Home() {
               },
               {
                 icon: '◎',
-                title: 'Entiende tu voz',
-                desc: 'Envíale audios. Kael los transcribe y responde como si estuvieras hablando.',
+                title: 'Escribe mejor',
+                desc: 'Con Writing Skills, Kael te ayuda a redactar, corregir y mejorar tus textos.',
                 accent: 'violet'
               },
               {
                 icon: '◷',
-                title: 'Recordatorios',
-                desc: 'Pídele que te recuerde algo y aparecerá exactamente cuando lo necesitas.',
+                title: 'A tu manera',
+                desc: 'Elige su nombre, tono e idioma. Kael se adapta a cómo te gusta conversar.',
                 accent: 'emerald'
               },
             ].map((item, i) => (
@@ -484,7 +484,7 @@ export default function Home() {
                 {
                   step: '03',
                   title: 'Habla con Kael',
-                  desc: 'Escribe, manda audios, pide recordatorios. Kael aprende y se adapta a ti.',
+                  desc: 'Pregúntale, pídele ideas o que mejore tus textos. Kael aprende y se adapta a ti.',
                   color: 'text-emerald-400',
                   border: 'border-emerald-500/20',
                   glow: 'bg-emerald-500/5',
@@ -615,7 +615,7 @@ export default function Home() {
               Kael a tu manera
             </h2>
             <p className="text-zinc-500 font-light max-w-xl mx-auto">
-              Desde el dashboard configuras su personalidad, revisas conversaciones y gestionas recordatorios. Todo en un solo lugar.
+              Desde el dashboard configuras su personalidad, chateas con Kael y mejoras tus textos. Todo en un solo lugar.
             </p>
           </motion.div>
 
@@ -651,8 +651,8 @@ export default function Home() {
                   <p className="px-2 mb-1.5 text-[0.6rem] uppercase tracking-widest text-zinc-700">Principal</p>
                   {[
                     { icon: '⚡', label: 'Inicio', active: true },
-                    { icon: '💬', label: 'Conversaciones', active: false },
-                    { icon: '🔔', label: 'Recordatorios', active: false },
+                    { icon: '🤖', label: 'Chat con Kael', active: false },
+                    { icon: '✍️', label: 'Writing Skills', active: false },
                   ].map((item, i) => (
                     <div key={i} className={`flex items-center gap-2 px-2 py-2 rounded-lg mb-0.5 text-xs transition-colors ${item.active ? 'bg-[#1c1c2e] text-white font-medium' : 'text-zinc-600'}`}>
                       <span className="text-sm">{item.icon}</span>{item.label}
@@ -689,10 +689,9 @@ export default function Home() {
                   </div>
 
                   {/* Stats row */}
-                  <div className="grid grid-cols-3 gap-3 mb-5">
+                  <div className="grid grid-cols-2 gap-3 mb-5">
                     {[
-                      { label: 'Conversaciones', value: '24', icon: '💬', color: 'from-blue-500/10' },
-                      { label: 'Recordatorios', value: '3', icon: '🔔', color: 'from-emerald-500/10' },
+                      { label: 'Mensajes', value: '24', icon: '💬', color: 'from-blue-500/10' },
                       { label: 'Días con Kael', value: '12', icon: '⚡', color: 'from-violet-500/10' },
                     ].map((s, i) => (
                       <div key={i} className={`bg-gradient-to-br ${s.color} to-transparent border border-zinc-800 rounded-xl p-3`}>
@@ -736,7 +735,7 @@ export default function Home() {
             {[
               { icon: '🧠', title: 'Memoria persistente', desc: 'Tu historial completo de conversaciones con Kael.' },
               { icon: '🎛️', title: 'Personalización total', desc: 'Nombre, tono, idioma e instrucciones especiales.' },
-              { icon: '🔔', title: 'Gestión de recordatorios', desc: 'Crea, pausa y elimina recordatorios desde el panel.' },
+              { icon: '✍️', title: 'Writing Skills', desc: 'Redacta, corrige y mejora tus textos con Kael.' },
             ].map((f, i) => (
               <div key={i} className="text-center p-4">
                 <div className="text-2xl mb-3">{f.icon}</div>
@@ -796,7 +795,7 @@ export default function Home() {
                 featured: true,
               },
               {
-                quote: 'Le mando audios cuando voy manejando y siempre entiende lo que necesito. Increíble.',
+                quote: 'Lo uso todos los días para ordenar ideas y redactar mensajes del trabajo. Increíble.',
                 name: 'Miguel T.',
                 role: 'Ejecutivo',
                 accent: 'border-emerald-500/20',
@@ -854,7 +853,7 @@ export default function Home() {
                 name: 'Gratis',
                 price: '$0',
                 period: 'para siempre',
-                features: ['20 mensajes por día', '3 recordatorios activos', 'Memoria básica', 'Chat desde la web'],
+                features: ['20 mensajes por día', 'Memoria básica', 'Chat desde la web'],
                 cta: 'Comenzar',
                 highlight: false
               },
@@ -862,7 +861,7 @@ export default function Home() {
                 name: 'Pro',
                 price: '$2.99',
                 period: 'por mes',
-                features: ['Mensajes ilimitados', 'Recordatorios ilimitados', 'Memoria persistente', 'Audios y voz'],
+                features: ['Mensajes ilimitados', 'Memoria persistente', 'Writing Skills', 'Prioridad en respuestas'],
                 cta: 'Comenzar ahora',
                 highlight: true
               },
